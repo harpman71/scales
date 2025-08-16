@@ -1,15 +1,18 @@
-<!DOCTYPE html><html lang="es">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Escalas · Harmonika Toolkit</title>
+<!DOCTYPE html>
+<html lang="es">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Escalas · Harmonika Toolkit
+  </title>
   <!-- Bootstrap 5 -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-  <meta name="theme-color" content="#0b1120" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <meta content="#0b1120" name="theme-color"/>
   <!-- PWA: manifest + SW (para instalar como app en Android) -->
   <script>
-    const manifest = {
+   const manifest = {
       name: "Harmonika Toolkit · Escalas",
       short_name: "Escalas",
       start_url: ".",
@@ -59,10 +62,9 @@
     navigator.serviceWorker.register(swUrl);
   }
 });
-
   </script>
   <style>
-    :root{
+   :root{
       --ink:#0f172a; /* slate-900 */
       --accent:#8b5cf6; /* violet-500 */
       --accent-2:#22d3ee; /* cyan-400 */
@@ -110,144 +112,279 @@
     .pill{ border-radius:9999px; border:1px solid rgba(255,255,255,.14); padding:.35rem .6rem; background:rgba(255,255,255,.06); }
     .table-dark{ --bs-table-bg: rgba(255,255,255,.03); --bs-table-striped-bg: rgba(255,255,255,.05); }
   </style>
-</head>
-<body>
+ </head>
+ <body>
   <header class="py-3">
-    <div class="container d-flex align-items-center gap-3">
-      <svg width="46" height="28" viewBox="0 0 200 120" class="flex-shrink-0">
-        <rect x="5" y="32" width="190" height="56" rx="12" fill="#1f2937" stroke="#94a3b8" stroke-width="4"/>
-        <rect x="15" y="42" width="170" height="36" rx="8" fill="#111827" stroke="#64748b" stroke-width="3"/>
-        <g fill="#0ea5e9">
-          <rect x="22" y="50" width="10" height="20" rx="2"/>
-          <rect x="38" y="50" width="10" height="20" rx="2"/>
-          <rect x="54" y="50" width="10" height="20" rx="2"/>
-          <rect x="70" y="50" width="10" height="20" rx="2"/>
-          <rect x="86" y="50" width="10" height="20" rx="2"/>
-          <rect x="102" y="50" width="10" height="20" rx="2"/>
-          <rect x="118" y="50" width="10" height="20" rx="2"/>
-          <rect x="134" y="50" width="10" height="20" rx="2"/>
-          <rect x="150" y="50" width="10" height="20" rx="2"/>
-          <rect x="166" y="50" width="10" height="20" rx="2"/>
-        </g>
-      </svg>
-      <div>
-        <h1 class="h4 m-0 brand">Harmonika Toolkit · Generador de Escalas</h1>
-        <div class="small text-secondary">Cifrado americano (C, D, E, ...). Con estética musical y de armónica.</div>
-      </div>
-      <div class="ms-auto d-none d-md-flex align-items-center gap-2">
-        <span class="pill"><i class="bi bi-music-note-beamed"></i> Teoría</span>
-        <span class="pill"><i class="bi bi-soundwave"></i> Armónica</span>
-        <span class="pill"><i class="bi bi-lightning-charge"></i> JS</span>
-      </div>
+   <div class="container d-flex align-items-center gap-3">
+    <svg class="flex-shrink-0" height="28" viewbox="0 0 200 120" width="46">
+     <rect fill="#1f2937" height="56" rx="12" stroke="#94a3b8" stroke-width="4" width="190" x="5" y="32">
+     </rect>
+     <rect fill="#111827" height="36" rx="8" stroke="#64748b" stroke-width="3" width="170" x="15" y="42">
+     </rect>
+     <g fill="#0ea5e9">
+      <rect height="20" rx="2" width="10" x="22" y="50">
+      </rect>
+      <rect height="20" rx="2" width="10" x="38" y="50">
+      </rect>
+      <rect height="20" rx="2" width="10" x="54" y="50">
+      </rect>
+      <rect height="20" rx="2" width="10" x="70" y="50">
+      </rect>
+      <rect height="20" rx="2" width="10" x="86" y="50">
+      </rect>
+      <rect height="20" rx="2" width="10" x="102" y="50">
+      </rect>
+      <rect height="20" rx="2" width="10" x="118" y="50">
+      </rect>
+      <rect height="20" rx="2" width="10" x="134" y="50">
+      </rect>
+      <rect height="20" rx="2" width="10" x="150" y="50">
+      </rect>
+      <rect height="20" rx="2" width="10" x="166" y="50">
+      </rect>
+     </g>
+    </svg>
+    <div>
+     <h1 class="h4 m-0 brand">
+      Harmonika Toolkit · Generador de Escalas
+     </h1>
+     <div class="small text-secondary">
+      Cifrado americano (C, D, E, ...). Con estética musical y de armónica.
+     </div>
     </div>
-  </header>  <main class="container my-4">
-    <div class="harmonica-hero mb-4">
-      <div class="row g-3 align-items-end">
-        <div class="col-md-4">
-          <label class="form-label">Nota raíz</label>
-          <select id="rootNote" class="form-select form-select-lg bg-dark text-light border-secondary">
-            <option value="0">C</option>
-            <option value="1">C#/Db</option>
-            <option value="2">D</option>
-            <option value="3">D#/Eb</option>
-            <option value="4">E</option>
-            <option value="5">F</option>
-            <option value="6">F#/Gb</option>
-            <option value="7">G</option>
-            <option value="8">G#/Ab</option>
-            <option value="9">A</option>
-            <option value="10">A#/Bb</option>
-            <option value="11">B</option>
-          </select>
-        </div>
-        <div class="col-md-5">
-          <label class="form-label">Tipo de escala</label>
-          <select id="scaleType" class="form-select form-select-lg bg-dark text-light border-secondary">
-            <optgroup label="Diatónicas (7 notas)">
-              <option value="major">Mayor (Jónica/Ionian)</option>
-              <option value="natural_minor">Menor natural (Eólica/Aeolian)</option>
-              <option value="harmonic_minor">Menor armónica</option>
-              <option value="melodic_minor">Menor melódica (ascendente)</option>
-              <option value="dorian">Dórica</option>
-              <option value="phrygian">Frigia</option>
-              <option value="lydian">Lidia</option>
-              <option value="mixolydian">Mixolidia</option>
-              <option value="locrian">Locria</option>
-            </optgroup>
-            <optgroup label="Pentatónicas / Blues">
-              <option value="major_pent">Pentatónica mayor</option>
-              <option value="minor_pent">Pentatónica menor</option>
-              <option value="blues">Blues (hexatónica)</option>
-            </optgroup>
-          </select>
-        </div>
-        <div class="col-md-3">
-          <label class="form-label">Preferencia de notación</label>
-          <div class="input-group input-group-lg">
-            <label class="input-group-text bg-dark text-light border-secondary" for="spelling">Notas</label>
-            <select id="spelling" class="form-select bg-dark text-light border-secondary">
-              <option value="auto" selected>Auto (según tonalidad)</option>
-              <option value="sharps">Sostenidos (#)</option>
-              <option value="flats">Bemoles (b)</option>
-            </select>
-          </div>
-        </div>
+    <div class="ms-auto d-none d-md-flex align-items-center gap-2">
+     <span class="pill">
+      <i class="bi bi-music-note-beamed">
+      </i>
+      Teoría
+     </span>
+     <span class="pill">
+      <i class="bi bi-soundwave">
+      </i>
+      Armónica
+     </span>
+     <span class="pill">
+      <i class="bi bi-lightning-charge">
+      </i>
+      JS
+     </span>
+    </div>
+   </div>
+  </header>
+  <main class="container my-4">
+   <div class="harmonica-hero mb-4">
+    <div class="row g-3 align-items-end">
+     <div class="col-md-4">
+      <label class="form-label">
+       Nota raíz
+      </label>
+      <select class="form-select form-select-lg bg-dark text-light border-secondary" id="rootNote">
+       <option value="0">
+        C
+       </option>
+       <option value="1">
+        C#/Db
+       </option>
+       <option value="2">
+        D
+       </option>
+       <option value="3">
+        D#/Eb
+       </option>
+       <option value="4">
+        E
+       </option>
+       <option value="5">
+        F
+       </option>
+       <option value="6">
+        F#/Gb
+       </option>
+       <option value="7">
+        G
+       </option>
+       <option value="8">
+        G#/Ab
+       </option>
+       <option value="9">
+        A
+       </option>
+       <option value="10">
+        A#/Bb
+       </option>
+       <option value="11">
+        B
+       </option>
+      </select>
+     </div>
+     <div class="col-md-5">
+      <label class="form-label">
+       Tipo de escala
+      </label>
+      <select class="form-select form-select-lg bg-dark text-light border-secondary" id="scaleType">
+       <optgroup label="Diatónicas (7 notas)">
+        <option value="major">
+         Mayor (Jónica/Ionian)
+        </option>
+        <option value="natural_minor">
+         Menor natural (Eólica/Aeolian)
+        </option>
+        <option value="harmonic_minor">
+         Menor armónica
+        </option>
+        <option value="melodic_minor">
+         Menor melódica (ascendente)
+        </option>
+        <option value="dorian">
+         Dórica
+        </option>
+        <option value="phrygian">
+         Frigia
+        </option>
+        <option value="lydian">
+         Lidia
+        </option>
+        <option value="mixolydian">
+         Mixolidia
+        </option>
+        <option value="locrian">
+         Locria
+        </option>
+       </optgroup>
+       <optgroup label="Pentatónicas / Blues">
+        <option value="major_pent">
+         Pentatónica mayor
+        </option>
+        <option value="minor_pent">
+         Pentatónica menor
+        </option>
+        <option value="blues">
+         Blues (hexatónica)
+        </option>
+       </optgroup>
+      </select>
+     </div>
+     <div class="col-md-3">
+      <label class="form-label">
+       Preferencia de notación
+      </label>
+      <div class="input-group input-group-lg">
+       <label class="input-group-text bg-dark text-light border-secondary" for="spelling">
+        Notas
+       </label>
+       <select class="form-select bg-dark text-light border-secondary" id="spelling">
+        <option selected="" value="auto">
+         Auto (según tonalidad)
+        </option>
+        <option value="sharps">
+         Sostenidos (#)
+        </option>
+        <option value="flats">
+         Bemoles (b)
+        </option>
+       </select>
       </div>
-      <div class="d-flex gap-2 mt-3 flex-wrap">
-        <button id="btnShow" class="btn btn-lg btn-primary" style="--bs-btn-bg:var(--accent); --bs-btn-border-color:var(--accent); --bs-btn-hover-bg:#7c3aed; --bs-btn-hover-border-color:#7c3aed;">
-          <i class="bi bi-magic"></i> Mostrar escala
-        </button>
-        <button id="btnCopy" class="btn btn-lg btn-outline-info"><i class="bi bi-clipboard"></i> Copiar notas</button>
-      </div>
-    </div><section class="mb-4">
-  <div class="d-flex align-items-center gap-2 mb-2">
-    <span class="scale-badge badge text-bg-dark fs-6"><i class="bi bi-music-note-list"></i> Resultado</span>
-    <small class="text-secondary">Grados y notas en cifrado americano.</small>
-  </div>
-  <div id="notesGrid" class="grid-notes mb-3"></div>
-  <div class="table-responsive">
-    <table class="table table-dark table-striped align-middle">
+     </div>
+    </div>
+    <div class="d-flex gap-2 mt-3 flex-wrap">
+     <button class="btn btn-lg btn-primary" id="btnShow" style="--bs-btn-bg:var(--accent); --bs-btn-border-color:var(--accent); --bs-btn-hover-bg:#7c3aed; --bs-btn-hover-border-color:#7c3aed;">
+      <i class="bi bi-magic">
+      </i>
+      Mostrar escala
+     </button>
+     <button class="btn btn-lg btn-outline-info" id="btnCopy">
+      <i class="bi bi-clipboard">
+      </i>
+      Copiar notas
+     </button>
+    </div>
+   </div>
+   <section class="mb-4">
+    <div class="d-flex align-items-center gap-2 mb-2">
+     <span class="scale-badge badge text-bg-dark fs-6">
+      <i class="bi bi-music-note-list">
+      </i>
+      Resultado
+     </span>
+     <small class="text-secondary">
+      Grados y notas en cifrado americano.
+     </small>
+    </div>
+    <div class="grid-notes mb-3" id="notesGrid">
+    </div>
+    <div class="table-responsive">
+     <table class="table table-dark table-striped align-middle">
       <thead>
-        <tr>
-          <th>Grado</th>
-          <th>Intervalo</th>
-          <th>Nota</th>
-        </tr>
+       <tr>
+        <th>
+         Grado
+        </th>
+        <th>
+         Intervalo
+        </th>
+        <th>
+         Nota
+        </th>
+       </tr>
       </thead>
-      <tbody id="notesTable"></tbody>
-    </table>
-  </div>
-</section>
-
-<!-- Info: Relativas y posiciones de armónica -->
-<section class="mb-5">
-  <div class="row g-3">
-    <div class="col-md-6">
+      <tbody id="notesTable">
+      </tbody>
+     </table>
+    </div>
+   </section>
+   <!-- Info: Relativas y posiciones de armónica -->
+   <section class="mb-5">
+    <div class="row g-3">
+     <div class="col-md-6">
       <div class="p-3 rounded-4 h-100" style="border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.03)">
-        <h2 class="h5"><i class="bi bi-link-45deg"></i> Relativas mayor / menor</h2>
-        <div id="relativesBox" class="d-flex flex-column gap-1"></div>
-        <small class="text-secondary">Basado en la tonalidad madre (mayor) de la escala elegida.</small>
+       <h2 class="h5">
+        <i class="bi bi-link-45deg">
+        </i>
+        Relativas mayor / menor
+       </h2>
+       <div class="d-flex flex-column gap-1" id="relativesBox">
+       </div>
+       <small class="text-secondary">
+        Basado en la tonalidad madre (mayor) de la escala elegida.
+       </small>
       </div>
-    </div>
-    <div class="col-md-6">
+     </div>
+     <div class="col-md-6">
       <div class="p-3 rounded-4 h-100" style="border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.03)">
-        <h2 class="h5"><i class="bi bi-hurricane"></i> Sugerencias para armónica diatónica</h2>
-        <ul id="harpPositions" class="m-0"></ul>
-        <small class="text-secondary">2ª posición: blues/rock; 3ª posición: menor/dórico; 1ª posición: melodías mayores.</small>
+       <h2 class="h5">
+        <i class="bi bi-hurricane">
+        </i>
+        Sugerencias para armónica diatónica
+       </h2>
+       <ul class="m-0" id="harpPositions">
+       </ul>
+       <small class="text-secondary">
+        2ª posición: blues/rock; 3ª posición: menor/dórico; 1ª posición: melodías mayores.
+       </small>
       </div>
+     </div>
     </div>
-  </div>
-</section>
-
-  </main>  <footer class="py-4 border-top border-secondary-subtle">
-    <div class="container d-flex justify-content-between flex-wrap gap-2 small text-secondary">
-      <div>Hecho para practicar y tocar <i class="bi bi-heart-fill"></i> — cromática y diatónica.</div>
-      <div>
-        <a class="footer-link" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="bi bi-arrow-up"></i> Ir arriba</a>
-      </div>
+   </section>
+  </main>
+  <footer class="py-4 border-top border-secondary-subtle">
+   <div class="container d-flex justify-content-between flex-wrap gap-2 small text-secondary">
+    <div>
+     Hecho para practicar y tocar
+     <i class="bi bi-heart-fill">
+     </i>
+     — cromática y diatónica.
     </div>
-  </footer>  <script>
-    const NOTE_NAMES_SHARP = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"]; // sostenidos
+    <div>
+     <a class="footer-link" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+      <i class="bi bi-arrow-up">
+      </i>
+      Ir arriba
+     </a>
+    </div>
+   </div>
+  </footer>
+  <script>
+   const NOTE_NAMES_SHARP = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"]; // sostenidos
     const NOTE_NAMES_FLAT  = ["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"]; // bemoles
 
     const SCALES = {
@@ -355,8 +492,12 @@
     document.getElementById('btnShow').addEventListener('click', render);
     document.getElementById('btnCopy').addEventListener('click', copyNotes);
     document.addEventListener('DOMContentLoaded', render);
-  </script>  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>  <!-- Hint de instalación en Android -->  <script>
-    let deferredPrompt;
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <!-- Hint de instalación en Android -->
+  <script>
+   let deferredPrompt;
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
@@ -387,5 +528,12 @@
         }
       };
     });
-  </script></body>
+  </script>
+  <footer style="margin-top: 2rem; text-align: center; font-size: 0.9rem; color: #aaa;">
+   Hecho por
+   <a href="https://instagram.com/harpman71" style="color: #fccc63; text-decoration: none;" target="_blank">
+    @harpman71 🎵
+   </a>
+  </footer>
+ </body>
 </html>
