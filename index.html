@@ -1,0 +1,391 @@
+<!DOCTYPE html><html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Escalas · Harmonika Toolkit</title>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <meta name="theme-color" content="#0b1120" />
+  <!-- PWA: manifest + SW (para instalar como app en Android) -->
+  <script>
+    const manifest = {
+      name: "Harmonika Toolkit · Escalas",
+      short_name: "Escalas",
+      start_url: ".",
+      display: "standalone",
+      background_color: "#0b1120",
+      theme_color: "#0b1120",
+      icons: [
+        { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADAAQMAAAB9eVQdAAAABlBMVEUAAAD///+l2Z/dAAAAAnRSTlMA/1uRIrUAAABBSURBVHja7cEBDQAAAMKg909tDjYQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH4Bz6AAAZy0QjYAAAAASUVORK5CYII=", sizes: "192x192", type: "image/png", purpose: "any maskable"},
+        { src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEAAQMAAABb9QWfAAAABlBMVEUAAAD///+l2Z/dAAAAAnRSTlMA/1uRIrUAAABTSURBVHja7cEBDQAAAMKg909tDjaQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH4Bz6AAAZy0QjYAAAAASUVORK5CYII=", sizes: "512x512", type: "image/png", purpose: "any maskable"}
+      ]
+    };
+    const manifestBlob = new Blob([JSON.stringify(manifest)], {type: 'application/json'});
+    const manifestURL = URL.createObjectURL(manifestBlob);
+    const link = document.createElement('link');
+    link.setAttribute('rel','manifest');
+    link.setAttribute('href', manifestURL);
+    document.head.appendChild(link);window.addEventListener('load', () => {
+  if ('serviceWorker' in navigator) {
+    const swCode = `
+      const CACHE = 'harmonika-cache-v7';
+      const ASSETS = [
+        './',
+        location.href,
+        'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css',
+        'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css',
+        'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js'
+      ];
+      self.addEventListener('install', e => {
+        e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(()=>self.skipWaiting()));
+      });
+      self.addEventListener('activate', e => { e.waitUntil(self.clients.claim()); });
+      self.addEventListener('fetch', e => {
+        const req = e.request;
+        e.respondWith(
+          caches.match(req).then(r => r || fetch(req).then(resp => {
+            if (req.method === 'GET' && (resp.status === 200 || resp.type === 'opaqueredirect')) {
+              const clone = resp.clone();
+              caches.open(CACHE).then(c => c.put(req, clone));
+            }
+            return resp;
+          }).catch(() => caches.match('./')))
+        );
+      });
+    `;
+    const blob = new Blob([swCode], {type:'text/javascript'});
+    const swUrl = URL.createObjectURL(blob);
+    navigator.serviceWorker.register(swUrl);
+  }
+});
+
+  </script>
+  <style>
+    :root{
+      --ink:#0f172a; /* slate-900 */
+      --accent:#8b5cf6; /* violet-500 */
+      --accent-2:#22d3ee; /* cyan-400 */
+    }
+    body{
+      min-height:100vh; color:#e5e7eb; background: radial-gradient(80% 120% at 80% 0%, #111936 0%, #0b1120 50%, #070b16 100%);
+      font-feature-settings:"ss01" 1, "tnum" 1;
+    }
+    header{
+      background: linear-gradient(135deg, rgba(139,92,246,.25), rgba(34,211,238,.15));
+      border-bottom:1px solid rgba(255,255,255,.08);
+      backdrop-filter: blur(6px);
+    }
+    .brand{ letter-spacing:.5px; }
+    .harmonica-hero{
+      position:relative; isolation:isolate;
+      background: linear-gradient(180deg, rgba(34,211,238,.08), rgba(139,92,246,.06));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:1.25rem; padding:1.25rem 1.25rem 1rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    .harmonica-hero:before{
+      content:""; position:absolute; inset:-1px; border-radius:inherit; z-index:-1;
+      background: radial-gradient(50% 50% at 10% 0%, rgba(34,211,238,.25), transparent 60%),
+                  radial-gradient(50% 60% at 90% 0%, rgba(139,92,246,.25), transparent 60%);
+      filter: blur(16px);
+    }
+    .scale-badge{border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.06);}
+    /* Alto contraste para salas oscuras */
+    .note-badge{
+      display:inline-flex; align-items:center; justify-content:center;
+      min-width:3rem; height:3rem; border-radius:9999px; font-weight:800; letter-spacing:.2px;
+      border:2px solid #ffffff; color:#ffffff;
+      background: linear-gradient(180deg, #ffb74d, #f57c00); /* naranja alto contraste */
+      box-shadow: 0 0 0 2px rgba(255,255,255,.1), 0 0 14px rgba(245,124,0,.85);
+      text-shadow: 0 1px 2px rgba(0,0,0,.6);
+    }
+    .grid-notes{display:grid; grid-template-columns:repeat(auto-fit, minmax(72px, 1fr)); gap:.6rem;}
+    .kbd{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      border:1px solid rgba(255,255,255,.18); border-bottom-width:3px; padding:.2rem .45rem; border-radius:.5rem; background:rgba(255,255,255,.06);
+    }
+    .footer-link{ color:#c7d2fe; text-decoration:none }
+    .footer-link:hover{ color:#e9d5ff; text-decoration:underline }
+    .pill{ border-radius:9999px; border:1px solid rgba(255,255,255,.14); padding:.35rem .6rem; background:rgba(255,255,255,.06); }
+    .table-dark{ --bs-table-bg: rgba(255,255,255,.03); --bs-table-striped-bg: rgba(255,255,255,.05); }
+  </style>
+</head>
+<body>
+  <header class="py-3">
+    <div class="container d-flex align-items-center gap-3">
+      <svg width="46" height="28" viewBox="0 0 200 120" class="flex-shrink-0">
+        <rect x="5" y="32" width="190" height="56" rx="12" fill="#1f2937" stroke="#94a3b8" stroke-width="4"/>
+        <rect x="15" y="42" width="170" height="36" rx="8" fill="#111827" stroke="#64748b" stroke-width="3"/>
+        <g fill="#0ea5e9">
+          <rect x="22" y="50" width="10" height="20" rx="2"/>
+          <rect x="38" y="50" width="10" height="20" rx="2"/>
+          <rect x="54" y="50" width="10" height="20" rx="2"/>
+          <rect x="70" y="50" width="10" height="20" rx="2"/>
+          <rect x="86" y="50" width="10" height="20" rx="2"/>
+          <rect x="102" y="50" width="10" height="20" rx="2"/>
+          <rect x="118" y="50" width="10" height="20" rx="2"/>
+          <rect x="134" y="50" width="10" height="20" rx="2"/>
+          <rect x="150" y="50" width="10" height="20" rx="2"/>
+          <rect x="166" y="50" width="10" height="20" rx="2"/>
+        </g>
+      </svg>
+      <div>
+        <h1 class="h4 m-0 brand">Harmonika Toolkit · Generador de Escalas</h1>
+        <div class="small text-secondary">Cifrado americano (C, D, E, ...). Con estética musical y de armónica.</div>
+      </div>
+      <div class="ms-auto d-none d-md-flex align-items-center gap-2">
+        <span class="pill"><i class="bi bi-music-note-beamed"></i> Teoría</span>
+        <span class="pill"><i class="bi bi-soundwave"></i> Armónica</span>
+        <span class="pill"><i class="bi bi-lightning-charge"></i> JS</span>
+      </div>
+    </div>
+  </header>  <main class="container my-4">
+    <div class="harmonica-hero mb-4">
+      <div class="row g-3 align-items-end">
+        <div class="col-md-4">
+          <label class="form-label">Nota raíz</label>
+          <select id="rootNote" class="form-select form-select-lg bg-dark text-light border-secondary">
+            <option value="0">C</option>
+            <option value="1">C#/Db</option>
+            <option value="2">D</option>
+            <option value="3">D#/Eb</option>
+            <option value="4">E</option>
+            <option value="5">F</option>
+            <option value="6">F#/Gb</option>
+            <option value="7">G</option>
+            <option value="8">G#/Ab</option>
+            <option value="9">A</option>
+            <option value="10">A#/Bb</option>
+            <option value="11">B</option>
+          </select>
+        </div>
+        <div class="col-md-5">
+          <label class="form-label">Tipo de escala</label>
+          <select id="scaleType" class="form-select form-select-lg bg-dark text-light border-secondary">
+            <optgroup label="Diatónicas (7 notas)">
+              <option value="major">Mayor (Jónica/Ionian)</option>
+              <option value="natural_minor">Menor natural (Eólica/Aeolian)</option>
+              <option value="harmonic_minor">Menor armónica</option>
+              <option value="melodic_minor">Menor melódica (ascendente)</option>
+              <option value="dorian">Dórica</option>
+              <option value="phrygian">Frigia</option>
+              <option value="lydian">Lidia</option>
+              <option value="mixolydian">Mixolidia</option>
+              <option value="locrian">Locria</option>
+            </optgroup>
+            <optgroup label="Pentatónicas / Blues">
+              <option value="major_pent">Pentatónica mayor</option>
+              <option value="minor_pent">Pentatónica menor</option>
+              <option value="blues">Blues (hexatónica)</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Preferencia de notación</label>
+          <div class="input-group input-group-lg">
+            <label class="input-group-text bg-dark text-light border-secondary" for="spelling">Notas</label>
+            <select id="spelling" class="form-select bg-dark text-light border-secondary">
+              <option value="auto" selected>Auto (según tonalidad)</option>
+              <option value="sharps">Sostenidos (#)</option>
+              <option value="flats">Bemoles (b)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="d-flex gap-2 mt-3 flex-wrap">
+        <button id="btnShow" class="btn btn-lg btn-primary" style="--bs-btn-bg:var(--accent); --bs-btn-border-color:var(--accent); --bs-btn-hover-bg:#7c3aed; --bs-btn-hover-border-color:#7c3aed;">
+          <i class="bi bi-magic"></i> Mostrar escala
+        </button>
+        <button id="btnCopy" class="btn btn-lg btn-outline-info"><i class="bi bi-clipboard"></i> Copiar notas</button>
+      </div>
+    </div><section class="mb-4">
+  <div class="d-flex align-items-center gap-2 mb-2">
+    <span class="scale-badge badge text-bg-dark fs-6"><i class="bi bi-music-note-list"></i> Resultado</span>
+    <small class="text-secondary">Grados y notas en cifrado americano.</small>
+  </div>
+  <div id="notesGrid" class="grid-notes mb-3"></div>
+  <div class="table-responsive">
+    <table class="table table-dark table-striped align-middle">
+      <thead>
+        <tr>
+          <th>Grado</th>
+          <th>Intervalo</th>
+          <th>Nota</th>
+        </tr>
+      </thead>
+      <tbody id="notesTable"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Info: Relativas y posiciones de armónica -->
+<section class="mb-5">
+  <div class="row g-3">
+    <div class="col-md-6">
+      <div class="p-3 rounded-4 h-100" style="border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.03)">
+        <h2 class="h5"><i class="bi bi-link-45deg"></i> Relativas mayor / menor</h2>
+        <div id="relativesBox" class="d-flex flex-column gap-1"></div>
+        <small class="text-secondary">Basado en la tonalidad madre (mayor) de la escala elegida.</small>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="p-3 rounded-4 h-100" style="border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.03)">
+        <h2 class="h5"><i class="bi bi-hurricane"></i> Sugerencias para armónica diatónica</h2>
+        <ul id="harpPositions" class="m-0"></ul>
+        <small class="text-secondary">2ª posición: blues/rock; 3ª posición: menor/dórico; 1ª posición: melodías mayores.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>  <footer class="py-4 border-top border-secondary-subtle">
+    <div class="container d-flex justify-content-between flex-wrap gap-2 small text-secondary">
+      <div>Hecho para practicar y tocar <i class="bi bi-heart-fill"></i> — cromática y diatónica.</div>
+      <div>
+        <a class="footer-link" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="bi bi-arrow-up"></i> Ir arriba</a>
+      </div>
+    </div>
+  </footer>  <script>
+    const NOTE_NAMES_SHARP = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"]; // sostenidos
+    const NOTE_NAMES_FLAT  = ["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"]; // bemoles
+
+    const SCALES = {
+      major:          { name:"Mayor (Ionian)",           degrees:[0,2,4,5,7,9,11], labels:["1","2","3","4","5","6","7"], intervals:["1","2","3","4","5","6","7"], family:'major' },
+      natural_minor:  { name:"Menor natural (Aeolian)",  degrees:[0,2,3,5,7,8,10], labels:["1","2","b3","4","5","b6","b7"], intervals:["1","2","b3","4","5","b6","b7"], family:'minor' },
+      harmonic_minor: { name:"Menor armónica",           degrees:[0,2,3,5,7,8,11], labels:["1","2","b3","4","5","b6","7"],  intervals:["1","2","b3","4","5","b6","7"], family:'minor' },
+      melodic_minor:  { name:"Menor melódica (asc)",     degrees:[0,2,3,5,7,9,11], labels:["1","2","b3","4","5","6","7"],  intervals:["1","2","b3","4","5","6","7"], family:'minor' },
+      dorian:         { name:"Dórica",                   degrees:[0,2,3,5,7,9,10], labels:["1","2","b3","4","5","6","b7"], intervals:["1","2","b3","4","5","6","b7"], family:'mode', parentOffset:-2 },
+      phrygian:       { name:"Frigia",                   degrees:[0,1,3,5,7,8,10], labels:["1","b2","b3","4","5","b6","b7"], intervals:["1","b2","b3","4","5","b6","b7"], family:'mode', parentOffset:-4 },
+      lydian:         { name:"Lidia",                    degrees:[0,2,4,6,7,9,11], labels:["1","2","3","#4","5","6","7"],   intervals:["1","2","3","#4","5","6","7"], family:'mode', parentOffset:-5 },
+      mixolydian:     { name:"Mixolidia",                degrees:[0,2,4,5,7,9,10], labels:["1","2","3","4","5","6","b7"], intervals:["1","2","3","4","5","6","b7"], family:'mode', parentOffset:-7 },
+      locrian:        { name:"Locria",                   degrees:[0,1,3,5,6,8,10], labels:["1","b2","b3","4","b5","b6","b7"], intervals:["1","b2","b3","4","b5","b6","b7"], family:'mode', parentOffset:-11 },
+      major_pent:     { name:"Pentatónica mayor",        degrees:[0,2,4,7,9],     labels:["1","2","3","5","6"],            intervals:["1","2","3","5","6"], family:'major' },
+      minor_pent:     { name:"Pentatónica menor",        degrees:[0,3,5,7,10],    labels:["1","b3","4","5","b7"],         intervals:["1","b3","4","5","b7"], family:'minor' },
+      blues:          { name:"Blues (hexatónica)",       degrees:[0,3,5,6,7,10],  labels:["1","b3","4","b5","5","b7"],  intervals:["1","b3","4","b5","5","b7"], family:'minor' }
+    };
+
+    const FLAT_KEYS = new Set(["F","Bb","Eb","Ab","Db","Gb"]);
+
+    function selectNoteNames(rootIndex, spelling){
+      if(spelling === 'sharps') return NOTE_NAMES_SHARP;
+      if(spelling === 'flats')  return NOTE_NAMES_FLAT;
+      const rootNameSharp = NOTE_NAMES_SHARP[rootIndex];
+      const rootBase = rootNameSharp.replace(/#|b/g,"");
+      return FLAT_KEYS.has(rootBase) ? NOTE_NAMES_FLAT : NOTE_NAMES_SHARP;
+    }
+
+    function buildScale(rootIndex, scaleId, spelling){
+      const def = SCALES[scaleId];
+      const names = selectNoteNames(rootIndex, spelling);
+      const notes = def.degrees.map(semi => names[(rootIndex + semi) % 12]);
+      return { def, notes };
+    }
+
+    function normalizeIndex(i){ return (i % 12 + 12) % 12; }
+    function getParentMajorRoot(rootIndex, def){
+      if(def.family === 'major') return rootIndex;
+      if(def.family === 'minor') return normalizeIndex(rootIndex + 3); // relativa mayor = +3
+      if(def.family === 'mode' && typeof def.parentOffset === 'number'){
+        return normalizeIndex(rootIndex + def.parentOffset);
+      }
+      return rootIndex;
+    }
+
+    function renderRelativesAndHarp(rootIndex, def, spelling){
+      const names = selectNoteNames(0, spelling);
+      const parentMaj = getParentMajorRoot(rootIndex, def);
+      const relMinor = normalizeIndex(parentMaj + 9); // 6º (o -3)
+      const relMajor = parentMaj;
+
+      const relBox = document.getElementById('relativesBox');
+      relBox.innerHTML = `
+        <div><span class="badge text-bg-secondary">Mayor</span> <strong>${names[relMajor]}</strong></div>
+        <div><span class="badge text-bg-secondary">Menor relativa</span> <strong>${names[relMinor]}</strong></div>
+      `;
+
+      const songKey = rootIndex;
+      const pos1 = songKey;                      // 1ª: misma letra
+      const pos2 = normalizeIndex(songKey - 7);  // 2ª: -5ª
+      const pos3 = normalizeIndex(songKey - 2);  // 3ª: -2
+      const harp = document.getElementById('harpPositions');
+      harp.innerHTML = `
+        <li><strong>1ª posición (Straight):</strong> armónica en <b>${names[pos1]}</b></li>
+        <li><strong>2ª posición (Cross):</strong> armónica en <b>${names[pos2]}</b></li>
+        <li><strong>3ª posición:</strong> armónica en <b>${names[pos3]}</b></li>
+      `;
+    }
+
+    function render(){
+      const rootIndex = parseInt(document.getElementById('rootNote').value, 10);
+      const scaleId   = document.getElementById('scaleType').value;
+      const spelling  = document.getElementById('spelling').value;
+      const { def, notes } = buildScale(rootIndex, scaleId, spelling);
+
+      // Grid de notas (alto contraste)
+      const grid = document.getElementById('notesGrid');
+      grid.innerHTML = notes.map(n => `<div class="note-badge">${n}</div>`).join('');
+
+      // Tabla
+      const tbody = document.getElementById('notesTable');
+      tbody.innerHTML = notes.map((n,i) => `
+        <tr>
+          <td><span class="badge text-bg-primary">${def.labels[i] ?? (i+1)}</span></td>
+          <td>${def.intervals[i] ?? ''}</td>
+          <td class="fw-bold">${n}</td>
+        </tr>
+      `).join('');
+
+      renderRelativesAndHarp(rootIndex, def, spelling);
+
+      document.title = `${NOTE_NAMES_SHARP[rootIndex]} · ${def.name} — Harmonika Toolkit`;
+    }
+
+    function copyNotes(){
+      const tds = Array.from(document.querySelectorAll('#notesTable tr td:last-child'));
+      const text = tds.map(td => td.textContent.trim()).join(', ');
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('btnCopy');
+        const original = btn.innerHTML;
+        btn.innerHTML = '<i class="bi bi-clipboard-check"></i> ¡Copiado!';
+        setTimeout(()=> btn.innerHTML = original, 1400);
+      });
+    }
+
+    document.getElementById('btnShow').addEventListener('click', render);
+    document.getElementById('btnCopy').addEventListener('click', copyNotes);
+    document.addEventListener('DOMContentLoaded', render);
+  </script>  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>  <!-- Hint de instalación en Android -->  <script>
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const bar = document.createElement('div');
+      bar.className = 'position-fixed bottom-0 start-50 translate-middle-x mb-3 p-3 rounded-4 shadow-lg';
+      bar.style.background = 'rgba(15,23,42,.9)';
+      bar.style.border = '1px solid rgba(255,255,255,.15)';
+      bar.innerHTML = `
+        <div class="d-flex align-items-center gap-3">
+          <i class="bi bi-download fs-4"></i>
+          <div>
+            <div class="fw-bold">Instalar en tu pantalla de inicio</div>
+            <div class="small text-secondary">Funciona sin conexión y se abre a pantalla completa.</div>
+          </div>
+          <div class="ms-auto d-flex gap-2">
+            <button class="btn btn-sm btn-primary" id="installPWA">Instalar</button>
+            <button class="btn btn-sm btn-outline-light" id="dismissPWA">Ahora no</button>
+          </div>
+        </div>`;
+      document.body.appendChild(bar);
+      document.getElementById('dismissPWA').onclick = () => bar.remove();
+      document.getElementById('installPWA').onclick = async () => {
+        bar.remove();
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+        }
+      };
+    });
+  </script></body>
+</html>
